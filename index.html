@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>АІС обліку замовлень залізничних квитків</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+    <header class="app-header">
+        <div>
+            <div class="app-title">Модуль АІС обліку замовлень залізничних квитків</div>
+            <div class="app-subtitle">Навчальний демо-інтерфейс до БД <strong>RailwayTicketsDB_V3</strong></div>
+        </div>
+        <span class="badge">Розрахункове завдання</span>
+    </header>
+
+    <!-- ================== ПОШУК МАРШРУТУ ================== -->
+    <section id="searchSection" class="card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Пошук маршруту</div>
+                <div class="card-subtitle">Оберіть станції, дату, тип потягу та маршруту</div>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="fromStation">Станція відправлення</label>
+                <select id="fromStation">
+                    <option value="">— Оберіть станцію —</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="toStation">Станція прибуття</label>
+                <select id="toStation">
+                    <option value="">— Оберіть станцію —</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tripDate">Дата поїздки</label>
+                <input type="date" id="tripDate">
+                <span class="text-muted">* фільтр дати опціональний</span>
+            </div>
+
+            <div class="form-group">
+                <label for="trainCategory">Категорія потяга</label>
+                <select id="trainCategory">
+                    <option value="">Будь-яка</option>
+                    <option value="Приміський">Приміський</option>
+                    <option value="Міжміський">Міжміський</option>
+                    <option value="Міжнародний">Міжнародний</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="routeType">Тип маршруту</label>
+                <select id="routeType">
+                    <option value="">Будь-який</option>
+                    <option value="Прямий">Прямий</option>
+                    <option value="З пересадкою">З пересадкою</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="actions-row">
+            <button id="btnSearch" class="btn-primary">🔍 Знайти рейси</button>
+        </div>
+    </section>
+
+    <!-- ================== РЕЗУЛЬТАТИ ПОШУКУ ================== -->
+    <section id="resultsSection" class="card hidden">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Результати пошуку</div>
+                <div class="card-subtitle">Доступні маршрути за вказаними параметрами</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Маршрут</th>
+                    <th>Відправлення</th>
+                    <th>Прибуття</th>
+                    <th>Категорія</th>
+                    <th>Тип маршруту</th>
+                    <th>Базова ціна</th>
+                    <th>Дії</th>
+                </tr>
+                </thead>
+                <tbody id="resultsBody">
+                <!-- Рядки додає script.js -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Панель проміжних станцій -->
+        <div id="stopsPanel" class="hidden"></div>
+    </section>
+
+    <!-- ================== ОФОРМЛЕННЯ ЗАМОВЛЕННЯ ================== -->
+    <section id="orderSection" class="card hidden">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Оформлення замовлення</div>
+                <div class="card-subtitle">Вибір пасажира, типу квитка, місця та послуг</div>
+            </div>
+        </div>
+
+        <div class="order-layout">
+            <!-- Ліва частина - інформація про маршрут -->
+            <div class="selected-route-box" id="selectedRouteInfo">
+                <!-- Заповнюється скриптом -->
+            </div>
+
+            <!-- Права частина - форма квитка -->
+            <div class="order-form-box">
+                <div class="order-form-grid">
+                    <div class="form-group">
+                        <label for="passengerSelect">Пасажир</label>
+                        <select id="passengerSelect">
+                            <!-- заповнюється script.js -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ticketTypeSelect">Тип квитка</label>
+                        <select id="ticketTypeSelect">
+                            <!-- script.js -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="carTypeSelect">Тип вагона</label>
+                        <select id="carTypeSelect">
+                            <!-- script.js -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="carNumber">Номер вагона</label>
+                        <input type="text" id="carNumber" placeholder="Напр.: 5">
+                    </div>
+                    <div class="form-group">
+                        <label for="seatNumber">Номер місця</label>
+                        <input type="text" id="seatNumber" placeholder="Напр.: 12">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="withChild">
+                            З маленькою дитиною
+                        </label>
+                        <span class="text-muted">* немовля може бути без окремого місця</span>
+                    </div>
+                </div>
+
+                <div class="order-form-row">
+                    <span style="font-size:12px;color:#9ca3af;">Опції місця:</span>
+                    <label class="service-item">
+                        <input type="checkbox" id="withAnimal">
+                        Місце для тварини
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" id="withBaggage">
+                        Великий багаж
+                    </label>
+                </div>
+
+                <div class="form-group" style="margin-top:8px;">
+                    <label>Додаткові послуги (чай, кава, постіль, страхування)</label>
+                    <div id="servicesList" class="services-list">
+                        <!-- чекбокси генерує script.js -->
+                    </div>
+                </div>
+
+                <div class="total-row">
+                    <div>Разом до оплати:</div>
+                    <span id="ticketPrice">0.00 грн</span>
+                </div>
+
+                <div class="order-form-row" style="margin-top:10px; justify-content: flex-end;">
+                    <button id="btnCalcPrice" class="btn-outline">💰 Розрахувати ціну</button>
+                    <button id="btnConfirmOrder" class="btn-primary btn-success">✅ Підтвердити замовлення</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== ЗГЕНЕРОВАНИЙ КВИТОК ================== -->
+    <section id="ticketSection" class="card hidden">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Електронний квиток (демо)</div>
+                <div class="card-subtitle">Макет друкованого квитка для звіту</div>
+            </div>
+        </div>
+
+        <div id="ticketView">
+            <!-- квиток малює script.js -->
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

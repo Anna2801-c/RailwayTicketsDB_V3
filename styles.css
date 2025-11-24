@@ -1,0 +1,466 @@
+/* ===== БАЗА СТОРІНКИ ===== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #233d63 0, #111827 55%, #020617 100%);
+    color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    padding: 24px 12px;
+}
+
+/* Обгортка сторінки */
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 24px;
+    padding: 24px 24px 32px;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(148, 163, 184, 0.18);
+    backdrop-filter: blur(16px);
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+
+.app-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.app-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #f9fafb;
+}
+
+.app-subtitle {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #e0f2fe;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+}
+
+/* ===== СЕКЦІЇ-КАРТКИ ===== */
+
+.card {
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 50%),
+                radial-gradient(circle at bottom right, rgba(129, 140, 248, 0.12), transparent 55%),
+                rgba(15, 23, 42, 0.96);
+    border-radius: 20px;
+    padding: 18px 20px 20px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.7);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f9fafb;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* ===== ФОРМА ПОШУКУ ===== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 16px;
+    margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.form-group label {
+    font-weight: 500;
+}
+
+.form-group select,
+.form-group input[type="date"],
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    background: rgba(15, 23, 42, 0.8);
+    color: #e5e7eb;
+    padding: 7px 10px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7);
+    background: rgba(15, 23, 42, 0.95);
+}
+
+/* Блок кнопки пошуку */
+
+.actions-row {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ===== КНОПКИ ===== */
+
+.btn-primary,
+.btn-outline,
+.btn-small {
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+/* основна */
+.btn-primary {
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #0b1120;
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(56, 189, 248, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 14px rgba(56, 189, 248, 0.45);
+}
+
+/* контурна */
+.btn-outline {
+    border: 1px solid rgba(148, 163, 184, 0.8);
+    background: transparent;
+    color: #e5e7eb;
+}
+
+.btn-outline:hover {
+    background: rgba(30, 64, 175, 0.5);
+    border-color: #38bdf8;
+}
+
+/* маленькі кнопки в таблиці */
+.btn-small {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    background: rgba(15, 23, 42, 0.9);
+    color: #e5e7eb;
+}
+
+.btn-small + .btn-small {
+    margin-left: 6px;
+}
+
+.btn-small:hover {
+    background: rgba(30, 64, 175, 0.7);
+    border-color: #38bdf8;
+}
+
+/* зелена кнопка (підтвердити) */
+.btn-success {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border: none;
+    color: #022c22;
+    box-shadow: 0 10px 20px rgba(34, 197, 94, 0.4);
+}
+
+.btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(34, 197, 94, 0.55);
+}
+
+/* ===== ТАБЛИЦЯ РЕЗУЛЬТАТІВ ===== */
+
+.table-wrapper {
+    margin-top: 10px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: radial-gradient(circle at top, rgba(30, 64, 175, 0.35), rgba(15, 23, 42, 0.95));
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+thead {
+    background: rgba(15, 23, 42, 0.95);
+}
+
+thead th {
+    text-align: left;
+    padding: 8px 10px;
+    color: #cbd5f5;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(75, 85, 99, 0.9);
+}
+
+tbody tr:nth-child(odd) {
+    background: rgba(15, 23, 42, 0.85);
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(17, 24, 39, 0.9);
+}
+
+tbody td {
+    padding: 8px 10px;
+    color: #e5e7eb;
+    border-bottom: 1px solid rgba(55, 65, 81, 0.7);
+    vertical-align: top;
+}
+
+tbody tr:hover {
+    background: rgba(30, 64, 175, 0.4);
+}
+
+/* повідомлення "Маршрутів не знайдено" */
+td[colspan] {
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+/* ===== ПАНЕЛЬ ПРОМІЖНИХ СТАНЦІЙ ===== */
+
+#stopsPanel {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 60%),
+                rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+#stopsPanel h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #e0f2fe;
+}
+
+#stopsPanel h4 {
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    color: #c7d2fe;
+}
+
+.stops-list {
+    list-style: none;
+    margin-left: 0;
+    font-size: 12px;
+}
+
+.stops-list li {
+    padding: 3px 0;
+    color: #e5e7eb;
+}
+
+/* ===== БЛОК ОФОРМЛЕННЯ ЗАМОВЛЕННЯ ===== */
+
+.order-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+    gap: 16px;
+    margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .order-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.selected-route-box {
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    font-size: 12px;
+}
+
+.selected-route-box p {
+    margin-bottom: 4px;
+}
+
+.selected-route-box strong {
+    color: #e5e7eb;
+}
+
+/* Права частина — форма пасажира/квитка */
+
+.order-form-box {
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.order-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin-bottom: 8px;
+}
+
+.order-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.services-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 6px;
+}
+
+.service-item {
+    font-size: 12px;
+    color: #e5e7eb;
+}
+
+/* блок "Разом" */
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.total-row span {
+    font-weight: 600;
+    color: #f9fafb;
+}
+
+/* ===== КВИТОК ===== */
+
+.ticket {
+    margin-top: 8px;
+    padding: 16px 18px 14px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.25), transparent 65%),
+        rgba(15, 23, 42, 0.97);
+    border: 1px solid rgba(59, 130, 246, 0.7);
+    box-shadow: 0 18px 32px rgba(15, 23, 42, 0.85);
+    font-size: 13px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ticket::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 1px dashed rgba(148, 163, 184, 0.6);
+    opacity: 0.5;
+    pointer-events: none;
+    margin: 6px;
+}
+
+.ticket h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #e0f2fe;
+}
+
+.ticket p {
+    margin-bottom: 4px;
+}
+
+.ticket-note {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+/* ===== ХЕЛПЕРИ ===== */
+
+.hidden {
+    display: none;
+}
+
+.text-muted {
+    font-size: 11px;
+    color: #9ca3af;
+}
